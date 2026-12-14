@@ -39,3 +39,10 @@ if not Path(__file__).with_name("Nassau_Candy.csv").exists():
     for section in ["US map", "Shipping modes"]:
         preview.radio[0].set_value(section).run()
         assert not preview.exception and not preview.error
+
+    preview.sidebar.checkbox[0].check().run()
+    assert not preview.exception and preview.metric[0].value == "720"
+    assert len(preview.tabs) == 4
+    preview.sidebar.multiselect[2].select("Same Day").run()
+    assert not preview.exception and preview.metric[0].value == "180"
+    print("Simulated order controls passed")

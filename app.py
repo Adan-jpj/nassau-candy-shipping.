@@ -29,6 +29,18 @@ coords = pd.DataFrame({
 states = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware District_of_Columbia Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island South_Carolina South_Dakota Tennessee Texas Utah Vermont Virginia Washington West_Virginia Wisconsin Wyoming".replace("_","~").split()
 abbr = dict(zip([s.replace("~"," ") for s in states], "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()))
 file = st.file_uploader("Select the Nassau Candy CSV", type="csv")
+if file is None and st.sidebar.checkbox("Try all filters with simulated orders"):
+    from io import StringIO
+    demo = []
+    for j, (state,region) in enumerate([("Texas","Interior"),("Virginia","Atlantic"),("Washington","Pacific"),("Florida","Gulf")]):
+        for i in range(180):
+            start = pd.Timestamp("2025-01-01") + pd.Timedelta(days=i)
+            mode = ["Standard Class","Second Class","First Class","Same Day"][i%4]
+            delay = [5,3,1,0][i%4] + (i*j%7)//3
+            end = start + pd.Timedelta(days=delay)
+            demo.append([f"DEMO-{j}-{i}",state,region,mode,start.strftime("%d-%m-%Y"),end.strftime("%d-%m-%Y"),"United States",list(products)[i%15]])
+    file = StringIO(pd.DataFrame(demo,columns=["Order ID","State/Province","Region","Ship Mode","Order Date","Ship Date","Country/Region","Product Name"]).to_csv(index=False))
+    st.warning("Simulated orders for testing only. Clear the checkbox to return to the published results.")
 if file is None:
     from pathlib import Path
     file = Path(__file__).with_name("Nassau_Candy.csv")
@@ -66,6 +78,11 @@ if file is None:
             view["Score"] = (100*(high-view.Mean)/(high-low)).round(2) if high>low else 100
             st.caption("Score ranges from 0 for the longest eligible mean to 100 for the shortest. Scores use rounded means in this summary.")
             st.dataframe(view, hide_index=True)
+            with st.expander("Ten shortest and ten longest means"):
+                st.write("Shortest eligible means")
+                st.dataframe(view.head(10),hide_index=True)
+                st.write("Longest eligible means")
+                st.dataframe(view.tail(10).iloc[::-1],hide_index=True)
             st.download_button("Download route table",view.to_csv(index=False),"route_summary.csv")
         else:
             st.info("Lower the minimum order count to see routes.")
@@ -82,7 +99,7 @@ if missing := sorted(set(required)-set(d.columns)):
     st.error("Missing columns " + str(missing))
     st.stop()
 for c in required:
-    d[c] = d[c].str.strip().str.replace(r"\s+"," ",regex=True).replace("",pd.NA)
+    d[c] = d[c].astype("string").str.strip().str.replace(r"\s+"," ",regex=True).replace("",pd.NA)
 n = len(d)
 d = d[d.Country.str.upper().isin(["UNITED STATES","USA","US"])].copy()
 st.caption(f"{n:,} source rows · {n-len(d):,} outside US scope or missing country")
@@ -98,7 +115,7 @@ d["Factory"] = d["Product Name"].fillna("").map(key).map({key(k):v for k,v in pr
 bad = d[required+["Factory"]].isna().any(axis=1) | (d.Days<0) | ~d.State.isin(abbr)
 if bad.any():
     st.warning(f"{bad.sum()} invalid or incomplete rows excluded")
-    st.download_button("Review exclusions",d[bad].to_csv(index=False),"excluded.csv")
+    st.caption("Check dates, missing fields, product mapping and destination spelling in the source file.")
 d = d[~bad].copy()
 fields = ["Order","Factory","State","Region","Mode","Ordered","Shipped","Days"]
 d = d[fields].drop_duplicates()
@@ -123,6 +140,7 @@ for c in ["Region","State","Mode","Factory"]:
 if d.empty:
     st.info("No matching orders. Broaden the filters.")
     st.stop()
+d = d.copy()
 d["Flag"] = 100*(d.Days>threshold)
 d["Service"] = d.Mode.map({"Standard Class":"Standard","First Class":"Expedited","Second Class":"Expedited","Same Day":"Expedited"}).fillna("Other")
 def stats(cols):
