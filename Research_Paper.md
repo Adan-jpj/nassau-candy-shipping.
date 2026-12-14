@@ -1,5 +1,11 @@
 # Nassau Candy | Factory-to-customer shipping route efficiency analysis
 
+[Illustrated PDF](Research_Paper.pdf) · [Data dictionary and factory assignments](Technical_Documentation.md)
+
+## Background and problem statement
+
+Nassau Candy distributes products across multiple US regions from five assigned factories. Managers need to distinguish recurring slow dispatch from isolated events, compare service classes, and decide where further investigation could improve reliability. This study asks which routes have long mean intervals, how often they exceed a common threshold and whether volume and poor performance coincide.
+
 ## Abstract
 
 Recorded dispatch intervals cluster in three narrow bands separated by about a year. Order year accounts for a much larger difference in mean duration than geography. The analysis identifies records for audit. It cannot establish physical transit times.
@@ -66,3 +72,7 @@ Of 177 state routes, 54 have at least 30 orders. This screening rule limits the 
 ## Recommendations and limitations
 
 Reconcile the three date bands against original dispatch scans, starting with Same Day orders. Compare both Virginia routes with Washington within the same month and service class. Obtain actual origin scans, shipment IDs, delivery dates, service commitments and freight invoices. Repeat the rankings after validation and check whether differences persist across months before rerouting. Factory assignments are inferred and no observed road paths or causal evidence of congestion are available.
+
+## Conclusion
+
+The order-year gap exceeds the spread of regional means. A dispatch timestamp audit should precede route or service changes. The results establish a baseline for repeating comparisons after validation and provide no basis for claims about actual transit congestion.

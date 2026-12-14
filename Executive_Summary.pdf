@@ -1,0 +1,86 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [ 5 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4184 >>
+stream
+0.00 0.39 0.39 rg 0 836 595 6 re f
+BT /F2 9 Tf 0.00 0.39 0.39 rg 42 803 Td (NASSAU CANDY    /    GOVERNMENT BRIEF) Tj ET
+BT /F2 9 Tf 0.23 0.32 0.40 rg 476 803 Td (US   2024-25) Tj ET
+BT /F2 23 Tf 0.06 0.15 0.24 rg 42 760 Td (Verify dispatch dates before rerouting) Tj ET
+0.00 0.39 0.39 rg 42 745 510 1 re f
+0.93 0.97 0.97 rg 42 670 165 62 re f
+BT /F2 18 Tf 0.06 0.15 0.24 rg 52 706 Td (8,389) Tj ET
+BT /F2 9 Tf 0.00 0.39 0.39 rg 52 686 Td (US order IDs) Tj ET
+0.93 0.97 0.97 rg 214 670 165 62 re f
+BT /F2 18 Tf 0.06 0.15 0.24 rg 224 706 Td (1,321.85) Tj ET
+BT /F2 9 Tf 0.00 0.39 0.39 rg 224 686 Td (Mean days to dispatch) Tj ET
+0.93 0.97 0.97 rg 386 670 165 62 re f
+BT /F2 18 Tf 0.06 0.15 0.24 rg 396 706 Td (42.15%) Tj ET
+BT /F2 9 Tf 0.00 0.39 0.39 rg 396 686 Td (Above 1,274 days) Tj ET
+BT /F2 14 Tf 0.00 0.39 0.39 rg 42 640 Td (Decision for public-sector stakeholders) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 618 Td (Request a source-data review before allocating transport funds or assigning carrier ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 603 Td (penalties. The recorded intervals cannot demonstrate network congestion or customer ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 588 Td (delivery reliability. ) Tj ET
+BT /F2 14 Tf 0.00 0.39 0.39 rg 42 558 Td (Why verification matters) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 536 Td (The US analysis covers 49 state-level destinations, 177 factory-state pairs and 20 ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 521 Td (factory-region pairs. Every order has at least 904 days between order and dispatch. Even ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 506 Td (the 440 Same Day orders average 1,328.28 days. ) Tj ET
+BT /F1 9.6 Tf 0.06 0.15 0.24 rg 42 482 Td (904-912 days) Tj ET
+0.93 0.97 0.97 rg 172 481 278 10 re f
+0.00 0.39 0.39 rg 172 481 116.343 10 re f
+BT /F2 10 Tf 0.06 0.15 0.24 rg 462 482 Td (1,674 orders) Tj ET
+BT /F1 9.6 Tf 0.06 0.15 0.24 rg 42 463 Td (1,269-1,277 days) Tj ET
+0.93 0.97 0.97 rg 172 462 278 10 re f
+0.00 0.39 0.39 rg 172 462 272.7875 10 re f
+BT /F2 10 Tf 0.06 0.15 0.24 rg 462 463 Td (3,925 orders) Tj ET
+BT /F1 9.6 Tf 0.06 0.15 0.24 rg 42 444 Td (1,634-1,642 days) Tj ET
+0.93 0.97 0.97 rg 172 443 278 10 re f
+0.00 0.39 0.39 rg 172 443 193.905 10 re f
+BT /F2 10 Tf 0.06 0.15 0.24 rg 462 444 Td (2,790 orders) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 418 Td (The mean difference between 2024 and 2025 orders is 384.05 days. The largest regional ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 403 Td (difference is 12.59 days. Date handling could materially affect regional comparisons. ) Tj ET
+BT /F2 14 Tf 0.00 0.39 0.39 rg 42 373 Td (Where to start) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 351 Td (Sample Washington, where 52.08% of 432 orders exceed the median, and California, the ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 336 Td (largest destination with 1,686 orders. Include both order years and every shipping ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 321 Td (class. Compare warehouse logs, original timestamps and exported dates. ) Tj ET
+BT /F2 14 Tf 0.00 0.39 0.39 rg 42 291 Td (Evidence needed for a spending decision) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 269 Td (Ask the distributor for delivery scans, contractual service targets and freight ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 254 Td (invoices. Recalculate comparable routes within year and service. Report aggregate ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 239 Td (volumes and late shares without publishing customer records. ) Tj ET
+BT /F2 9 Tf 0.68 0.26 0.12 rg 42 216 Td (The 1,274-day median is a screening threshold. It is not a contractual deadline.) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 194 Td (Source: Nassau Candy Distributor, Nassau_Candy.csv..csv. Factory assignments and ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 179 Td (coordinates follow the Unified Mentor project brief. The public repository contains ) Tj ET
+BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 164 Td (aggregate results only. ) Tj ET
+0.00 0.39 0.39 rg 42 46 510 1 re f
+BT /F1 8.5 Tf 0.23 0.32 0.40 rg 42 28 Td (Unified Mentor    /    Factory-to-customer shipping route efficiency) Tj ET
+BT /F2 9 Tf 0.00 0.39 0.39 rg 512 28 Td (1 / 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000117 00000 n 
+0000000187 00000 n 
+0000000262 00000 n 
+0000000398 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4633
+%%EOF
