@@ -1,26 +1,35 @@
 %PDF-1.4
+%abcd
+
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<</Type/Catalog/Pages 2 0 R>>
 endobj
+
 2 0 obj
-<< /Type /Pages /Count 4 /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R ] >>
+<</Type/Pages/Count 4/Kids[5 0 R 7 0 R 9 0 R 11 0 R]>>
 endobj
+
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>
 endobj
+
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>
 endobj
+
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 6 0 R>>
 endobj
+
 6 0 obj
-<< /Length 3896 >>
+<</Length 3991>>
 stream
 0.00 0.39 0.39 rg 0 836 595 6 re f
 BT /F2 9 Tf 0.00 0.39 0.39 rg 42 803 Td (NASSAU CANDY    /    RESEARCH PAPER) Tj ET
 BT /F2 9 Tf 0.23 0.32 0.40 rg 476 803 Td (US   2024-25) Tj ET
 BT /F2 23 Tf 0.06 0.15 0.24 rg 42 760 Td (Factory-to-customer shipping efficiency) Tj ET
+BT /F2 11 Tf 0.00 0.39 0.39 rg 42 738 Td (Published by Adan Shoaib) Tj ET
+q 1 0 0 1 0 -26 cm
 0.00 0.39 0.39 rg 42 745 510 1 re f
 0.93 0.97 0.97 rg 42 670 165 62 re f
 BT /F2 18 Tf 0.06 0.15 0.24 rg 52 706 Td (8,389) Tj ET
@@ -63,16 +72,20 @@ BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 257 Td (determined from these dates. ) Tj ET
 BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 233 Td (Source: Nassau Candy Distributor, Nassau_Candy.csv..csv. Factory assignments and ) Tj ET
 BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 218 Td (coordinates follow the Unified Mentor project brief. The public repository contains ) Tj ET
 BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 203 Td (aggregate results only. ) Tj ET
+Q
 0.00 0.39 0.39 rg 42 46 510 1 re f
 BT /F1 8.5 Tf 0.23 0.32 0.40 rg 42 28 Td (Unified Mentor    /    Factory-to-customer shipping route efficiency) Tj ET
 BT /F2 9 Tf 0.00 0.39 0.39 rg 512 28 Td (1 / 4) Tj ET
+
 endstream
 endobj
+
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 8 0 R>>
 endobj
+
 8 0 obj
-<< /Length 4494 >>
+<</Length 4494>>
 stream
 0.00 0.39 0.39 rg 0 836 595 6 re f
 BT /F2 9 Tf 0.00 0.39 0.39 rg 42 803 Td (NASSAU CANDY    /    RESEARCH PAPER) Tj ET
@@ -130,13 +143,16 @@ BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 229 Td (set. Tied sets receive 100. Scores c
 0.00 0.39 0.39 rg 42 46 510 1 re f
 BT /F1 8.5 Tf 0.23 0.32 0.40 rg 42 28 Td (Unified Mentor    /    Factory-to-customer shipping route efficiency) Tj ET
 BT /F2 9 Tf 0.00 0.39 0.39 rg 512 28 Td (2 / 4) Tj ET
+
 endstream
 endobj
+
 9 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 10 0 R>>
 endobj
+
 10 0 obj
-<< /Length 10890 >>
+<</Length 10890>>
 stream
 0.00 0.39 0.39 rg 0 836 595 6 re f
 BT /F2 9 Tf 0.00 0.39 0.39 rg 42 803 Td (NASSAU CANDY    /    RESEARCH PAPER) Tj ET
@@ -319,13 +335,16 @@ BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 182 Td (operational conclusions. ) Tj ET
 0.00 0.39 0.39 rg 42 46 510 1 re f
 BT /F1 8.5 Tf 0.23 0.32 0.40 rg 42 28 Td (Unified Mentor    /    Factory-to-customer shipping route efficiency) Tj ET
 BT /F2 9 Tf 0.00 0.39 0.39 rg 512 28 Td (3 / 4) Tj ET
+
 endstream
 endobj
+
 11 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents 12 0 R>>
 endobj
+
 12 0 obj
-<< /Length 6253 >>
+<</Length 6253>>
 stream
 0.00 0.39 0.39 rg 0 836 595 6 re f
 BT /F2 9 Tf 0.00 0.39 0.39 rg 42 803 Td (NASSAU CANDY    /    RESEARCH PAPER) Tj ET
@@ -418,25 +437,28 @@ BT /F1 10.6 Tf 0.06 0.15 0.24 rg 42 123 Td (contractual targets, then rerun rank
 0.00 0.39 0.39 rg 42 46 510 1 re f
 BT /F1 8.5 Tf 0.23 0.32 0.40 rg 42 28 Td (Unified Mentor    /    Factory-to-customer shipping route efficiency) Tj ET
 BT /F2 9 Tf 0.00 0.39 0.39 rg 512 28 Td (4 / 4) Tj ET
+
 endstream
 endobj
+
 xref
 0 13
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000136 00000 n 
-0000000206 00000 n 
-0000000281 00000 n 
-0000000417 00000 n 
-0000004364 00000 n 
-0000004500 00000 n 
-0000009045 00000 n 
-0000009182 00000 n 
-0000020125 00000 n 
-0000020263 00000 n 
+0000000016 00000 n 
+0000000062 00000 n 
+0000000133 00000 n 
+0000000197 00000 n 
+0000000266 00000 n 
+0000000388 00000 n 
+0000004430 00000 n 
+0000004552 00000 n 
+0000009097 00000 n 
+0000009220 00000 n 
+0000020163 00000 n 
+0000020287 00000 n 
+
 trailer
-<< /Size 13 /Root 1 0 R >>
+<</Size 13/Root 1 0 R>>
 startxref
-26568
+26592
 %%EOF
