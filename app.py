@@ -28,103 +28,59 @@ coords = pd.DataFrame({
     "lon":[-111.768036,-81.088371,-96.18115,-90.565487,-89.971107]})
 states = "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware District_of_Columbia Florida Georgia Hawaii Idaho Illinois Indiana Iowa Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada New_Hampshire New_Jersey New_Mexico New_York North_Carolina North_Dakota Ohio Oklahoma Oregon Pennsylvania Rhode_Island South_Carolina South_Dakota Tennessee Texas Utah Vermont Virginia Washington West_Virginia Wisconsin Wyoming".replace("_","~").split()
 abbr = dict(zip([s.replace("~"," ") for s in states], "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()))
-file = st.file_uploader("Select the Nassau Candy CSV", type="csv")
-if file is None and st.sidebar.checkbox("Try all filters with simulated orders"):
-    from io import StringIO
-    demo = []
-    for j, (state,region) in enumerate([("Texas","Interior"),("Virginia","Atlantic"),("Washington","Pacific"),("Florida","Gulf")]):
-        for i in range(180):
-            start = pd.Timestamp("2025-01-01") + pd.Timedelta(days=i)
-            mode = ["Standard Class","Second Class","First Class","Same Day"][i%4]
-            delay = [5,3,1,0][i%4] + (i*j%7)//3
-            end = start + pd.Timedelta(days=delay)
-            demo.append([f"DEMO-{j}-{i}",state,region,mode,start.strftime("%d-%m-%Y"),end.strftime("%d-%m-%Y"),"United States",list(products)[i%15]])
-    file = StringIO(pd.DataFrame(demo,columns=["Order ID","State/Province","Region","Ship Mode","Order Date","Ship Date","Country/Region","Product Name"]).to_csv(index=False))
-    st.warning("Simulated orders for testing only. Clear the checkbox to return to the published results.")
-if file is None:
-    from pathlib import Path
-    file = Path(__file__).with_name("Nassau_Candy.csv")
-    if not file.exists():
-        st.info("Precomputed US results from 8,389 order IDs. Upload the original CSV above for date filters, custom thresholds and order timelines.")
-        st.warning("Recorded dispatch gaps span 904–1,642 days. Verify dates before interpreting performance.")
-        for box,label,value in zip(st.columns(4),["US orders","Mean days","Median days","Above 1,274 days"],["8,389","1,321.85","1,274","42.15%"]):
-            box.metric(label,value)
-        section = st.radio("View", ["Routes", "US map", "Shipping modes"], horizontal=True)
-        results = file.parent/"results"
-        if section == "US map":
-            states_view = pd.read_csv(results/"Destinations.csv")
-            states_view["Code"] = states_view.State.map(abbr)
-            figure = px.choropleth(states_view,locations="Code",locationmode="USA-states",scope="usa",color="Mean",hover_name="State",hover_data=["Orders","DelayPct"],color_continuous_scale="YlOrRd")
-            figure.add_scattergeo(lat=coords.lat,lon=coords.lon,text=coords.Factory,mode="markers",name="Factories",marker=dict(color="navy",size=9))
-            st.plotly_chart(figure)
-            st.subheader("Regional performance")
-            st.dataframe(pd.read_csv(results/"Regions.csv"),hide_index=True)
-            st.subheader("States above the national mean with at least 200 orders")
-            st.dataframe(states_view[(states_view.Orders>=200)&(states_view.Mean>1321.85)].iloc[::-1],hide_index=True)
-            st.stop()
-        if section == "Shipping modes":
-            modes_view = pd.read_csv(results/"Services.csv")
-            st.plotly_chart(px.bar(modes_view,x="Mode",y="Mean",text="Mean",labels={"Mean":"Mean days to dispatch"}))
-            st.dataframe(modes_view,hide_index=True)
-            st.info("The Cost field measures manufacturing expense. Freight charges are unavailable.")
-            st.stop()
-        group = st.radio("Route summary", ["State", "Region"], horizontal=True)
-        data = pd.read_csv(file.parent/"results"/(group+".csv"))
-        minimum = st.slider("Minimum orders per route",1,100,30)
-        view = data[data.Orders >= minimum].copy()
-        st.caption("DelayPct is the percentage above 1,274 days. Mean and SD are in calendar days.")
-        if not view.empty:
-            low, high = view.Mean.min(), view.Mean.max()
-            view["Score"] = (100*(high-view.Mean)/(high-low)).round(2) if high>low else 100
-            st.caption("Score ranges from 0 for the longest eligible mean to 100 for the shortest. Scores use rounded means in this summary.")
-            st.dataframe(view, hide_index=True)
-            with st.expander("Ten shortest and ten longest means"):
-                st.write("Shortest eligible means")
-                st.dataframe(view.head(10),hide_index=True)
-                st.write("Longest eligible means")
-                st.dataframe(view.tail(10).iloc[::-1],hide_index=True)
-            st.download_button("Download route table",view.to_csv(index=False),"route_summary.csv")
-        else:
-            st.info("Lower the minimum order count to see routes.")
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+file = root / "Nassau_Candy.csv"
+if not file.is_file():
+    # Anonymous counts retain the joint distribution needed by every filter.
+    counts = pd.read_csv(root / "results" / "dispatch_counts.csv.gz",
+                         parse_dates=["Ordered", "Shipped"])
+    d = counts.loc[counts.index.repeat(counts["Orders"])].reset_index(drop=True)
+    d = d.drop(columns="Orders")
+    d["Order"] = [f"Dispatch-{n:05d}" for n in range(1, len(d)+1)]
+    d["Days"] = (d.Shipped-d.Ordered).dt.days
+    d = d[["Order","Factory","State","Region","Mode","Ordered","Shipped","Days"]]
+    st.caption("Built-in US data · Timeline labels are generated from route counts. Source order IDs are private.")
+else:
+    try:
+        d = pd.read_csv(file,dtype=str,encoding="utf-8-sig")
+    except (ValueError,UnicodeError) as e:
+        st.error(str(e))
         st.stop()
-try:
-    d = pd.read_csv(file,dtype=str,encoding="utf-8-sig")
-except (ValueError,UnicodeError) as e:
-    st.error(str(e))
-    st.stop()
-d.columns = d.columns.str.strip()
-d = d.rename(columns={"Order ID":"Order","State/Province":"State","Ship Mode":"Mode","Order Date":"Ordered","Ship Date":"Shipped","Country/Region":"Country"})
-required = ["Order","State","Region","Mode","Ordered","Shipped","Country","Product Name"]
-if missing := sorted(set(required)-set(d.columns)):
-    st.error("Missing columns " + str(missing))
-    st.stop()
-for c in required:
-    d[c] = d[c].astype("string").str.strip().str.replace(r"\s+"," ",regex=True).replace("",pd.NA)
-n = len(d)
-d = d[d.Country.str.upper().isin(["UNITED STATES","USA","US"])].copy()
-st.caption(f"{n:,} source rows · {n-len(d):,} outside US scope or missing country")
-for c in ["Ordered","Shipped"]:
-    d[c] = pd.to_datetime(d[c],format="%d-%m-%Y",errors="coerce")
-d["Days"] = (d.Shipped-d.Ordered).dt.days
-d["State"] = d.State.str.title().replace({"District Of Columbia":"District of Columbia"})
-d["Region"] = d.Region.str.title()
-d["Mode"] = d.Mode.str.title()
-def key(s):
-    return "".join(s.lower().split())
-d["Factory"] = d["Product Name"].fillna("").map(key).map({key(k):v for k,v in products.items()})
-bad = d[required+["Factory"]].isna().any(axis=1) | (d.Days<0) | ~d.State.isin(abbr)
-if bad.any():
-    st.warning(f"{bad.sum()} invalid or incomplete rows excluded")
-    st.caption("Check dates, missing fields, product mapping and destination spelling in the source file.")
-d = d[~bad].copy()
-fields = ["Order","Factory","State","Region","Mode","Ordered","Shipped","Days"]
-d = d[fields].drop_duplicates()
-if d.Order.duplicated().any():
-    st.error("Conflicting shipment details for repeated order IDs. Reconcile before ranking.")
-    st.stop()
-if d.empty:
-    st.warning("No valid US records. Expected DD-MM-YYYY dates.")
-    st.stop()
+    d.columns = d.columns.str.strip()
+    d = d.rename(columns={"Order ID":"Order","State/Province":"State","Ship Mode":"Mode","Order Date":"Ordered","Ship Date":"Shipped","Country/Region":"Country"})
+    required = ["Order","State","Region","Mode","Ordered","Shipped","Country","Product Name"]
+    if missing := sorted(set(required)-set(d.columns)):
+        st.error("Missing columns " + str(missing))
+        st.stop()
+    for c in required:
+        d[c] = d[c].astype("string").str.strip().str.replace(r"\s+"," ",regex=True).replace("",pd.NA)
+    n = len(d)
+    d = d[d.Country.str.upper().isin(["UNITED STATES","USA","US"])].copy()
+    st.caption(f"{n:,} source rows · {n-len(d):,} outside US scope or missing country")
+    for c in ["Ordered","Shipped"]:
+        d[c] = pd.to_datetime(d[c],format="%d-%m-%Y",errors="coerce")
+    d["Days"] = (d.Shipped-d.Ordered).dt.days
+    d["State"] = d.State.str.title().replace({"District Of Columbia":"District of Columbia"})
+    d["Region"] = d.Region.str.title()
+    d["Mode"] = d.Mode.str.title()
+    def key(s):
+        return "".join(s.lower().split())
+    d["Factory"] = d["Product Name"].fillna("").map(key).map({key(k):v for k,v in products.items()})
+    bad = d[required+["Factory"]].isna().any(axis=1) | (d.Days<0) | ~d.State.isin(abbr)
+    if bad.any():
+        st.warning(f"{bad.sum()} invalid or incomplete rows excluded")
+        st.caption("Check dates, missing fields, product mapping and destination spelling in the source file.")
+    d = d[~bad].copy()
+    fields = ["Order","Factory","State","Region","Mode","Ordered","Shipped","Days"]
+    d = d[fields].drop_duplicates()
+    if d.Order.duplicated().any():
+        st.error("Conflicting shipment details for repeated order IDs. Reconcile before ranking.")
+        st.stop()
+    if d.empty:
+        st.warning("No valid US records. Expected DD-MM-YYYY dates.")
+        st.stop()
 if d.Days.min()>90:
     st.warning("All dispatch gaps exceed 90 days. Verify source dates before operational use.")
 threshold = st.sidebar.slider("Flag days strictly above",0,max(1,int(d.Days.max())),int(d.Days.median()))

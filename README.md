@@ -8,14 +8,14 @@ Across 8,389 distinct US order IDs, recorded time to dispatch averages 1,321.85 
 
 ## Windows quick start
 
-[Download the project ZIP](https://github.com/Adan-jpj/nassau-candy-shipping./archive/refs/heads/main.zip) and extract it. With Python 3.11 on Windows, double-click Run_Dashboard.bat. The first run downloads dependencies and creates a private virtual environment in this folder. The browser opens on the built-in route analysis. To exercise all four tabs without the private source file, select **Try all filters with simulated orders** in the sidebar. This generates 720 fictional orders for demonstration. Clear the checkbox to restore the measured results. Switch to US map or Shipping modes, or select your CSV to use all four modules. Internet access may be needed for map boundaries.
+[Download the project ZIP](https://github.com/Adan-jpj/nassau-candy-shipping./archive/refs/heads/main.zip) and extract it. With Python 3.11 on Windows, double-click Run_Dashboard.bat. The first run downloads dependencies and creates a private virtual environment in this folder. The browser opens on the built-in route analysis. All four tabs and filters use the built-in data immediately. Internet access may be needed for map boundaries.
 
 Manual launch from the extracted folder in a Python 3.11 environment
 
     python -m pip install -r requirements.txt
     python -m streamlit run app.py
 
-The reports describe Nassau_Candy.csv..csv. Source records are excluded from Git for privacy. Select your CSV in the uploader or save a local copy as Nassau_Candy.csv beside app.py. For a new CSV, use the dashboard upload control. Use DD-MM-YYYY dates and the same headers. The scope is US orders. Do not publish customer records publicly.
+The reports describe Nassau_Candy.csv..csv. Source records are excluded from Git for privacy. The built-in CSV contains dispatch counts grouped by order date, ship date, factory, state, region and service. The dashboard assigns display labels for the timeline. A local Nassau_Candy.csv beside app.py takes precedence if present.
 
 Run `python test_dashboard.py` to exercise the dashboard with synthetic orders and check published totals. The Windows launcher uses the interpreter at `.venv\\Scripts\\python.exe` inside the extracted project folder.
 
@@ -25,7 +25,7 @@ Run `python test_dashboard.py` to exercise the dashboard with synthetic orders a
 - Submit Executive_Summary.pdf as the one-page government brief.
 - The Streamlit entry point is app.py. Use Python 3.11 and requirements.txt. A source repository link opens the code. Only a running Streamlit instance provides a live dashboard URL.
 - Technical_Documentation.md covers the source fields, factory coordinates, product assignments, definitions and validation results.
-- Keep the original source CSV private. Use simulated orders when demonstrating the dashboard on a public server.
+- Keep the original source CSV private. The hosted dashboard uses the bundled counts.
 
 ## Acceptance checks for the original CSV
 
@@ -39,4 +39,4 @@ The recorded dates require verification before operational use. See Research_Pap
 
 ## Included results
 
-The app opens with aggregate results from 8,389 US order IDs. State.csv and Region.csv contain precomputed statistics, with DelayPct measured above 1,274 days. Upload the original CSV to enable order-level features. No customer rows are included in this repository.
+The app opens with aggregate results from 8,389 US order IDs. State.csv and Region.csv contain precomputed statistics, with DelayPct measured above 1,274 days. All filters and timelines work without uploading any files. No customer rows are included in this repository.
