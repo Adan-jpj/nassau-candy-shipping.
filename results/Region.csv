@@ -1,0 +1,21 @@
+Factory,Region,Orders,Mean,SD,DelayPct
+Sugar Shack,Gulf,4,1091.25,182.25,25
+The Other Factory,Interior,11,1206.64,261.66,27.27
+The Other Factory,Gulf,19,1272.63,265.46,42.11
+Secret Factory,Interior,45,1289.09,307.75,42.22
+The Other Factory,Atlantic,37,1292.86,254.63,32.43
+The Other Factory,Pacific,31,1308.23,251.35,41.94
+Secret Factory,Pacific,61,1308.82,270.39,40.98
+Lot's O' Nuts,Gulf,745,1311.52,265.69,40.27
+Secret Factory,Gulf,35,1315,299.81,42.86
+Wicked Choccy's,Gulf,547,1315.33,262.36,41.86
+Wicked Choccy's,Atlantic,928,1317.35,255.85,41.06
+Lot's O' Nuts,Pacific,1494,1317.44,264.51,42.3
+Sugar Shack,Interior,8,1318.63,220.06,25
+Wicked Choccy's,Interior,796,1323.88,266.9,43.22
+Lot's O' Nuts,Interior,1111,1326.26,258.4,41.67
+Lot's O' Nuts,Atlantic,1319,1328.01,255.88,41.24
+Wicked Choccy's,Pacific,1109,1331.27,263.83,44.82
+Secret Factory,Atlantic,68,1359.06,274.12,51.47
+Sugar Shack,Atlantic,18,1375.39,266.87,61.11
+Sugar Shack,Pacific,3,1516.67,171.59,66.67

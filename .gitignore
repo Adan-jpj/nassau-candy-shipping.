@@ -1,0 +1,11 @@
+*.csv
+*.zip
+.venv/
+__pycache__/
+.streamlit/secrets.toml
+.env
+!results/State.csv
+!results/Region.csv
+!results/Destinations.csv
+!results/Services.csv
+!results/Regions.csv
